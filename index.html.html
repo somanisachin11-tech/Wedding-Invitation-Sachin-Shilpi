@@ -435,9 +435,7 @@ const CONFIG = {
   ]
 };
 const EVENTS = [
-  { name:"Sangeet", day:"Thursday, 4 February 2027", time:"7:00 PM onwards", scene:"scS", icon:"music", sw:["#7a2b6e","#d4a64a","#1f6f78"] },
-  { name:"Haldi", day:"Friday, 5 February 2027", time:"9:00 AM", scene:"scH", icon:"marigold", dress:"Hints of yellow", sw:["#f7c21c","#ffe27a","#f0a020"] },
-  { name:"Baraat &amp; Pheras", day:"Friday, 5 February 2027", time:"Baraat 5:00 PM · Pheras at midnight", scene:"scP", icon:"fire", sw:["#a3182b","#d4a64a","#f3e3c3"] }
+  { name:"Baraat &amp; Pheras", day:"Friday, 5 February 2027", time:"<span>Baraat 5:00 PM · Dinner 7:00 PM<br>Pheras at midnight</span>", scene:"scP", icon:"fire" }
 ];
 /* ============================================ */
 
@@ -746,7 +744,7 @@ cd();setInterval(()=>{if(vis.save)cd();},1000);
 
 /* ---------- Calendar ---------- */
 $("#calBtn").addEventListener("click",()=>{
-  const title="Wedding of Sachin & Shilpi",s="20270205T113000Z",e="20270205T213000Z",desc="Baraat 5:00 PM, Pheras at midnight. Directions: "+CONFIG.MAP_LINK;
+  const title="Wedding of Sachin & Shilpi",s="20270205T113000Z",e="20270205T213000Z",desc="Baraat 5:00 PM, Dinner 7:00 PM, Pheras at midnight.: "+CONFIG.MAP_LINK;
   const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(iOS){
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SachinShilpi//EN","BEGIN:VEVENT","UID:sachin-shilpi-2027@invite","DTSTAMP:20261221T000000Z","DTSTART:"+s,"DTEND:"+e,"SUMMARY:"+title,"LOCATION:"+CONFIG.ADDRESS.replace(/,/g,"\\,"),"DESCRIPTION:"+desc.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -766,6 +764,12 @@ const IC={
 };
 function carousel(id,items,render){
   const root=document.getElementById(id),track=root.querySelector(".track"),dots=document.querySelector(`[data-dots="${id}"]`);
+    if(items.length===1){
+    const s=document.createElement("div");s.className="slide";s.innerHTML=render(items[0]);track.appendChild(s);
+    dots.remove();
+    const hint=root.parentElement.querySelector(".swipe");if(hint)hint.remove();
+    return;
+  }
   const n0=items.length;let list=[...items];while(list.length<5)list=list.concat(items);
   const n=list.length;let cur=0,sx=0,sy=0,dx=0,dragging=false,down=false;
   const slides=list.map(it=>{const s=document.createElement("div");s.className="slide";s.innerHTML=render(it);track.appendChild(s);s._o=null;return s;});
